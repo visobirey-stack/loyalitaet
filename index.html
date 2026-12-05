@@ -142,6 +142,38 @@ button { font: inherit; color: inherit; }
   .work-figure img { max-height: 86vh; width: auto; margin-inline: auto; }
 }
 
+/* Navigation: kurze Bezeichnung auf schmalen Bildschirmen */
+.bar nav .short { display: none; }
+.bar nav a { white-space: nowrap; }
+@media (max-width: 560px) { .bar nav .long { display: none; } .bar nav .short { display: inline; } .bar nav ul { gap: 13px; letter-spacing: .1em; } }
+@media (max-width: 400px) { .bar { gap: 10px; } .bar nav ul { gap: 10px; letter-spacing: .06em; font-size: 11px; } .bar-name { font-size: 15.5px; } }
+
+/* Hinweis in der Eröffnung */
+.quick { align-self: flex-start; display: inline-block; margin-top: 6px; padding: 11px 18px; border: 1px solid var(--line-l); border-radius: 99px; text-decoration: none; font-size: 14.5px; line-height: 1.3; background: rgba(255,255,255,.6); transition: background-color .25s, color .25s, border-color .25s; }
+.quick-k { color: var(--mute-l); margin-right: 4px; }
+.quick:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.quick:hover .quick-k { color: rgba(255,255,255,.65); }
+
+/* ============ Kurzfassung ============ */
+.brief { background: var(--white); padding: clamp(88px, 12vw, 160px) var(--pad); }
+.brief .label { color: var(--mute-l); }
+.brief-grid { display: grid; gap: clamp(36px, 5vw, 88px); margin-top: 40px; align-items: start; }
+.brief-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.015em; }
+.brief-sub { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(19px, 2vw, 23px); }
+.brief-meta { margin: 18px 0 0; color: var(--mute-l); font-size: 14px; }
+.brief-head .actions { margin-top: 26px; }
+.brief-text { max-width: 36em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 21px); line-height: 1.55; }
+.brief-text section { padding: 26px 0 6px; border-top: 1px solid var(--line-l); }
+.brief-text section:first-child { border-top: 0; padding-top: 0; }
+.brief-text h3 { margin: 0 0 10px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute-l); line-height: 1.5; }
+.brief-text p { margin: 0 0 16px; }
+.brief-text ul { margin: 0 0 16px; padding: 0; list-style: none; }
+.brief-text li { position: relative; padding-left: 1.3em; margin-bottom: 8px; }
+.brief-text li::before { content: ""; position: absolute; left: 0; top: .78em; width: .65em; height: 1px; background: currentColor; }
+.brief-fazit { margin-top: 18px; padding: 30px 0 0 !important; border-top: 1px solid var(--ink) !important; }
+.brief-fazit p { font-style: italic; font-size: clamp(23px, 2.4vw, 29px); line-height: 1.36; }
+@media (min-width: 900px) { .brief-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } .brief-head { position: sticky; top: 110px; } }
+
 /* ============ Abschnitt 3: Das E-Book ============ */
 .book { background: var(--paper); padding: clamp(88px, 12vw, 160px) var(--pad); }
 .book .label { color: var(--mute-l); }
@@ -235,8 +267,9 @@ button { font: inherit; color: inherit; }
   <nav aria-label="Ausstellung">
     <ul class="label">
       <li><a href="#werk" data-nav="werk"><span class="num">01</span>Werk</a></li>
-      <li><a href="#ebook" data-nav="ebook"><span class="num">02</span>E-Book</a></li>
-      <li><a href="#kontext" data-nav="kontext"><span class="num">03</span>Kontext</a></li>
+      <li><a href="#kurz" data-nav="kurz"><span class="num">02</span><span class="long">Kurzfassung</span><span class="short">Kurz</span></a></li>
+      <li><a href="#ebook" data-nav="ebook"><span class="num">03</span>E-Book</a></li>
+      <li><a href="#kontext" data-nav="kontext"><span class="num">04</span>Kontext</a></li>
     </ul>
   </nav>
 </header>
@@ -247,6 +280,7 @@ button { font: inherit; color: inherit; }
     <div class="hero-text">
       <p class="label hero-meta enter split" style="--d:.15s"><span>Künstlerische Arbeit</span><span class="sep" aria-hidden="true">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span>Religionsprojekt 2026</span></p>
       <h1 class="enter" style="--d:.3s"><span>Vincent</span><span>Sobirey</span></h1>
+      <a class="quick enter" style="--d:.5s" href="#kurz"><span class="quick-k">Wenig Zeit?</span> Das Projekt auf einer&nbsp;Seite&nbsp;<span aria-hidden="true">→</span></a>
       <a class="hero-cue label enter" style="--d:.6s" href="#frage"><i></i>Zur Ausstellung</a>
     </div>
     <figure class="hero-figure enter">
@@ -281,9 +315,57 @@ button { font: inherit; color: inherit; }
     </div>
   </section>
 
+  <!-- KURZFASSUNG – Text unverändert aus der PDF-Ausstellungsfassung übernommen -->
+  <section class="brief" id="kurz" data-theme="light" aria-labelledby="kurz-title">
+    <p class="label reveal"><span class="num">02</span>Kurzfassung</p>
+    <div class="brief-grid">
+      <header class="brief-head reveal">
+        <h2 id="kurz-title">Freundschaft und Loyalität</h2>
+        <p class="brief-sub">Religionsprojekt von Vincent Sobirey</p>
+        <p class="brief-meta">Das Projekt auf einer Seite &nbsp;·&nbsp; ca. 2 Minuten Lesezeit</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="assets/Vincent_Sobirey_Kurzfassung.pdf" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M2 14.5h12"/></svg>
+            Kurzfassung als PDF
+          </a>
+        </div>
+        <a class="alt-link" href="#ebook">Ausführlich: das ganze E-Book (15 Seiten) ↓</a>
+      </header>
+      <article class="brief-text">
+        <section class="reveal">
+          <h3>Meine Leitfrage</h3>
+          <p>Wie weit sollte man einem Freund gegenüber loyal sein – und wo hat Loyalität ihre Grenzen?</p>
+        </section>
+        <section class="reveal">
+          <h3>Was Loyalität für mich bedeutet</h3>
+          <p>Bevor ich dieses E-Book geschrieben habe, hieß Loyalität nur eines für mich: „Sei deinem Freund treu und lass ihn nicht für andere einfach liegen.“</p>
+          <p>Heute würde ich sagen: Loyalität bedeutet, einen Freund zu unterstützen, die Unterstützung aber auch zu verweigern, wenn es die Situation erfordert. Ihm auch seine Fehler bewusst zu machen und nicht im Stillen sein geheimer Diener zu werden, das bedeutet Loyalität für mich.</p>
+        </section>
+        <section class="reveal">
+          <h3>Wo meine Loyalität aufhört</h3>
+          <p>Ich werde immer mein Bestes versuchen, um für einen Freund da zu sein. Was ich jedoch niemals tun werde, ist, ihn bei etwas zu unterstützen, was grundsätzlich falsch ist oder gegen meine Werte spricht.</p>
+          <p>Eine Freundschaft endet für mich, wenn mein Freund</p>
+          <ul>
+            <li>Entscheidungen trifft, die ich mit meinem Gewissen nicht vollständig vertreten kann,</li>
+            <li>trotz wiederholter Zurechtweisungen nicht darauf eingeht, dass mir bei etwas nicht wohl ist,</li>
+            <li>sich so stark verändert, dass ich sein Handeln moralisch nicht mehr vertreten kann.</li>
+          </ul>
+        </section>
+        <section class="reveal">
+          <h3>Würde ich für meinen Freund lügen oder ihn „verraten“?</h3>
+          <p>Ich würde ihn nicht direkt verraten, aber ich würde auch nicht für ihn lügen. Ich würde versuchen zu erklären, wie es dazu gekommen ist und was ihn dazu verleitet hat.</p>
+        </section>
+        <section class="brief-fazit reveal">
+          <h3>Mein Fazit</h3>
+          <p>Loyalität bedeutet für mich am Ende, einem Freund nicht um jeden Preis zu folgen, sondern ihm als Freund erhalten zu bleiben, ohne dabei sich selbst und seine eigenen Überzeugungen aufgeben zu müssen.</p>
+        </section>
+      </article>
+    </div>
+  </section>
+
   <!-- ABSCHNITT 3 – Das E-Book -->
   <section class="book" id="ebook" data-theme="paper" aria-labelledby="ebook-title">
-    <p class="label reveal"><span class="num">02</span>Das E-Book</p>
+    <p class="label reveal"><span class="num">03</span>Das E-Book</p>
     <div class="book-grid">
       <div class="book-cover reveal">
         <button type="button" data-open-page="1" aria-label="E-Book ab Seite 1 lesen">
